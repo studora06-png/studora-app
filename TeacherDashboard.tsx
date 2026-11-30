@@ -4,7 +4,7 @@ import type { useAuthState } from './authStore';
 import { setBookingStatus } from './authStore';
 import type { BookingStatus } from './types';
 import { useBookings, useTutors } from './dataService';
-import BookingList from './BookingList';
+import { BookingList } from './BookingList';
 import { Avatar, Spinner, Stars, btnPrimary, rupees } from './ui';
 export default function TeacherDashboard({ state }: { state: ReturnType<typeof useAuthState> }) {
   const email = state.demoEmail;
