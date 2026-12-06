@@ -80,6 +80,9 @@ export const SUBJECTS = [
   'Economics',
   'Accountancy',
   'Sanskrit',
+  'Arabic',
+  'NEET COACHING'
+  'JEE COACHING'
 ] as const;
 
 export const LANGUAGES = ['English', 'Hindi', 'Marathi', 'Tamil', 'Telugu', 'Bengali', 'Kannada'] as const;
