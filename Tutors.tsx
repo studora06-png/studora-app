@@ -108,7 +108,6 @@ export default function Tutors() {
             )}
           </div>
 
-            </Field>
 
             <Field label="Subject">
               <div className="flex flex-wrap gap-1.5">
