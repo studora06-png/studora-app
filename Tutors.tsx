@@ -199,6 +199,7 @@ export default function Tutors() {
                 onChange={(e) => setF({ ...f, maxPrice: Number(e.target.value) })}
                 className="w-full accent-teal-700"
               />
+              </Field>
           </div>
         </aside>
 
