@@ -108,14 +108,6 @@ export default function Tutors() {
             )}
           </div>
 
-          <div className="mt-4 space-y-5">
-            <Field label="Search">
-              <input
-                value={f.q}
-                onChange={(e) => setF({ ...f, q: e.target.value })}
-                placeholder="Name, subject, city..."
-                className={inputClass}
-              />
             </Field>
 
             <Field label="Subject">
