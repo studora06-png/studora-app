@@ -200,7 +200,6 @@ export default function Tutors() {
                 className="w-full accent-teal-700"
               />
               </Field>
-          </div>
         </aside>
 
         {/* Results */}
