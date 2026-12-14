@@ -141,7 +141,7 @@ export default function Tutors() {
 
             <Field label="Minimum rating">
               <div className="flex gap-1.5">
-                {[0, 4, 4.5, 4.8].map((r) => (
+              {[0, 3, 4, 5].map((r) => (
                   <button
                     key={r}
                     onClick={() => setF({ ...f, minRating: r })}
