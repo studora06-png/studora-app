@@ -22,8 +22,8 @@ export default function Home() {
                 Learn from the right tutor, one free trial at a time.
               </h1>
               <p className="mt-4 max-w-lg text-lg leading-relaxed text-slate-600">
-                TutorMatch connects CBSE students with experienced teachers for 1-on-1 online classes. Compare subjects,
-                ratings, languages and prices - then book a free trial class with zero commitment.
+             TutorMatch connects CBSE students with experienced teachers for personalized online learning. Explore subjects,
+ratings, languages and teaching styles, then book a trial class to find the perfect tutor for your learning journey.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/tutors" className={`${btnPrimary} px-6 py-3`}>
