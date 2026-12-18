@@ -188,18 +188,6 @@ export default function Tutors() {
                 ))}
               </div>
             </Field>
-
-            <Field label={`Max price: ₹${f.maxPrice}/hr`} hint={`${results.length} tutors within budget`}>
-              <input
-                type="range"
-                min={300}
-                max={1500}
-                step={50}
-                value={f.maxPrice}
-                onChange={(e) => setF({ ...f, maxPrice: Number(e.target.value) })}
-                className="w-full accent-teal-700"
-              />
-              </Field>
         </aside>
 
         {/* Results */}
