@@ -4,7 +4,7 @@ import { GraduationCap, Presentation } from 'lucide-react';
 import { signIn, signUp } from './authStore';
 import { ALL_GRADES, type Role } from './types';
 import { Field, btnGhost, btnPrimary, inputClass } from './ui';
-
+import { getAuth, sendPasswordResetEmail } from 'firebase/auth';
 export default function Auth({ mode }: { mode: 'signin' | 'signup' }) {
   const isSignup = mode === 'signup';
   const navigate = useNavigate();
@@ -112,7 +112,29 @@ export default function Auth({ mode }: { mode: 'signin' | 'signup' }) {
             autoComplete={isSignup ? 'new-password' : 'current-password'}
           />
         </Field>
+        {!isSignup && (
+  <button
+    type="button"
+    onClick={async () => {
+      if (!email.trim()) {
+        alert('Please enter your email address first.');
+        return;
+      }
 
+      try {
+        await sendPasswordResetEmail(getAuth(), email.trim());
+        alert('If an account exists with this email, you will receive a password reset link.');
+      } catch (err) {
+        alert('Unable to send the reset email. Please try again.');
+        console.error(err);
+      }
+    }}
+    className="text-sm text-teal-700 hover:underline"
+  >
+    Forgot password?
+  </button>
+)}
+        
         {isSignup && (
           <>
             <Field label="City">
