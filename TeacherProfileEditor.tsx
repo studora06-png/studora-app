@@ -22,11 +22,13 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
   const [grades, setGrades] = useState<number[]>([]);
   const [languages, setLanguages] = useState<string[]>(['English']);
   const [experienceYears, setExperienceYears] = useState(0);
-  const [hourlyRate, setHourlyRate] = useState(500);
+  const [hourlyRate, setHourlyRate] = useState(100);
   const [quals, setQuals] = useState<Qualification[]>([]);
   const [slots, setSlots] = useState<AvailabilitySlot[]>([]);
   const [saving, setSaving] = useState(false);
   const [loaded, setLoaded] = useState(false);
+
+  const languageOptions = Array.from(new Set([...LANGUAGES, 'Arabic']));
 
   useEffect(() => {
     if (existing && !loaded) {
@@ -70,7 +72,7 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
       role: 'teacher',
       fullName: fullName || 'New Tutor',
       photoUrl,
-      headline: headline || 'CBSE tutor',
+      headline: headline || 'Tutor',
       bio,
       city,
       subjects,
@@ -100,7 +102,7 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
       <h1 className="text-3xl font-bold tracking-tight text-slate-900">
         {existing ? 'Edit your tutor profile' : 'Create your tutor profile'}
       </h1>
-      <p className="mt-1 text-slate-600">Students see this profile when deciding to book you.</p>
+      <p className="mt-1 text-slate-600">Students and parents see this profile when deciding to book you.</p>
 
       <form onSubmit={submit} className="mt-8 space-y-8">
         <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -108,20 +110,31 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-sm font-medium text-slate-700">Full name</span>
-              <input required value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputClass} placeholder="Anita Deshmukh" />
+              <input
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className={inputClass}
+                placeholder="Priya Nair"
+              />
             </label>
             <label className="block">
               <span className="mb-1 block text-sm font-medium text-slate-700">City</span>
-              <input value={city} onChange={(e) => setCity(e.target.value)} className={inputClass} placeholder="Pune" />
+              <input
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className={inputClass}
+                placeholder="Abu Dhabi"
+              />
             </label>
           </div>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium text-slate-700">Headline</span>
+            <span className="mb-1 block text-sm font-medium text-slate-700">Short title</span>
             <input
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
               className={inputClass}
-              placeholder="Mathematics specialist for Grades 8-12"
+              placeholder="e.g., Grade 8–12 Maths Tutor"
             />
           </label>
           <label className="block">
@@ -135,8 +148,16 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-sm font-medium text-slate-700">Photo URL (optional)</span>
-            <input value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} className={inputClass} placeholder="https://..." />
+            <span className="mb-1 block text-sm font-medium text-slate-700">Profile photo link (optional)</span>
+            <input
+              value={photoUrl}
+              onChange={(e) => setPhotoUrl(e.target.value)}
+              className={inputClass}
+              placeholder="https://..."
+            />
+            <span className="mt-1 block text-xs text-slate-500">
+              Paste a direct image link, or leave blank to display your initials.
+            </span>
           </label>
         </section>
 
@@ -183,7 +204,7 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
           <div>
             <span className="mb-2 block text-sm font-medium text-slate-700">Languages you teach in</span>
             <div className="flex flex-wrap gap-1.5">
-              {LANGUAGES.map((l) => (
+              {languageOptions.map((l) => (
                 <button
                   key={l}
                   type="button"
@@ -212,12 +233,12 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-sm font-medium text-slate-700">Hourly rate (₹)</span>
+              <span className="mb-1 block text-sm font-medium text-slate-700">Hourly rate (AED)</span>
               <input
                 type="number"
-                min={100}
-                max={5000}
-                step={50}
+                min={20}
+                max={2000}
+                step={10}
                 value={hourlyRate}
                 onChange={(e) => setHourlyRate(Number(e.target.value))}
                 className={inputClass}
@@ -244,20 +265,20 @@ export default function TeacherProfileEditor({ state }: { state: ReturnType<type
                 value={q.degree}
                 onChange={(e) => setQuals(quals.map((x, j) => (j === i ? { ...x, degree: e.target.value } : x)))}
                 className={inputClass}
-                placeholder="M.Sc Mathematics"
+                placeholder="B.Ed / M.Sc Mathematics"
               />
               <input
                 value={q.institution}
                 onChange={(e) => setQuals(quals.map((x, j) => (j === i ? { ...x, institution: e.target.value } : x)))}
                 className={inputClass}
-                placeholder="Delhi University"
+                placeholder="UAE University"
               />
               <input
                 type="number"
                 value={q.year}
                 onChange={(e) => setQuals(quals.map((x, j) => (j === i ? { ...x, year: Number(e.target.value) } : x)))}
                 className={inputClass}
-                placeholder="2019"
+                placeholder="2020"
               />
               <button type="button" onClick={() => setQuals(quals.filter((_, j) => j !== i))} className="px-2 text-slate-400 hover:text-rose-600" title="Remove">
                 <Trash2 className="h-4 w-4" />
