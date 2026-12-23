@@ -66,13 +66,21 @@ export async function signUp(input: SignUpInput): Promise<void> {
   window.dispatchEvent(new Event('demo-auth-changed'));
 }
 
-export async function signIn(email: string, password: string): Promise<void> {
+export async function signIn(email: string, password: string): Promise<Role | null> {
   if (isFirebaseConfigured) {
-    await signInWithEmailAndPassword(auth, email, password);
-    return;
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    const uid = cred.user.uid;
+    const [t, s] = await Promise.all([
+      getDoc(doc(db, 'tutors', uid)),
+      getDoc(doc(db, 'students', uid)),
+    ]);
+    if (t.exists()) return 'teacher';
+    if (s.exists()) return 'student';
+    return null;
   }
   demoStore.signIn(email.toLowerCase(), password);
   window.dispatchEvent(new Event('demo-auth-changed'));
+  return demoStore.currentAccount()?.role ?? null;
 }
 
 export async function signOut(): Promise<void> {
