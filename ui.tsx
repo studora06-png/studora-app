@@ -32,7 +32,7 @@ export function Stars({ rating, count }: { rating: number; count?: number }) {
           />
         ))}
       </span>
-      <span className="font-medium text-slate-700">{rating > 0 ? rating.toFixed(1) : 'New'}</span>
+      <span className="font-medium text-slate-700">{rating > 0 ? rating.toFixed(1) : 'No reviews yet'}</span>
       {typeof count === 'number' && count > 0 && <span className="text-slate-400">({count})</span>}
     </span>
   );
@@ -101,6 +101,10 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
   );
 }
 
+export function aed(n: number): string {
+  return `AED ${n.toLocaleString('en-AE')}`;
+}
+
 export function rupees(n: number): string {
-  return `₹${n.toLocaleString('en-IN')}`;
+  return aed(n);
 }
