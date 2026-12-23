@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from './firebase';
 import { demoStore } from './demoStore';
 import { seedTutors } from './seed';
@@ -48,25 +48,21 @@ export function useBookings(
   uid: string | null,
 ): { bookings: { asStudent: Booking[]; asTeacher: Booking[] } | null; loading: boolean } {
   const [bookings, setBookings] = useState<{ asStudent: Booking[]; asTeacher: Booking[] } | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!email && !uid) {
-      setBookings(null);
-      setLoading(false);
-      return;
-    }
+ const loadAll = async () => {
+     if (!uid) {
+       return { asStudent: [], asTeacher: [] };
+     }
+     const [studentSnap, teacherSnap] = await Promise.all([
+       getDocs(query(collection(db, 'bookings'), where('studentUid', '==', uid))),
+       getDocs(query(collection(db, 'bookings'), where('teacherUid', '==', uid))),
+     ]);
+     const asStudent = studentSnap.docs.map((d) => ({ ...(d.data() as Booking), id: d.id }));
+     const asTeacher = teacherSnap.docs.map((d) => ({ ...(d.data() as Booking), id: d.id }));
+     return { asStudent, asTeacher };
+   };
     let active = true;
 
     if (isFirebaseConfigured) {
-      const loadAll = async () => {
-        const snap = await getDocs(collection(db, 'bookings'));
-        const all = snap.docs.map((d) => ({ ...(d.data() as Booking), id: d.id }));
-        return {
-          asStudent: all.filter((b) => b.studentUid === uid),
-          asTeacher: all.filter((b) => b.teacherUid === uid),
-        };
-      };
       const tick = () => {
         loadAll()
           .then((r) => {
