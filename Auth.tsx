@@ -25,7 +25,7 @@ export default function Auth({ mode }: { mode: 'signin' | 'signup' }) {
     setError(null);
     setBusy(true);
     try {
-      if (isSignup) {
+     if (isSignup) {
         await signUp({
           role,
           fullName,
@@ -34,10 +34,11 @@ export default function Auth({ mode }: { mode: 'signin' | 'signup' }) {
           city,
           grade: role === 'student' ? grade : null,
         });
+        navigate(role === 'teacher' ? '/dashboard/teacher' : '/dashboard/student', { replace: true });
       } else {
-        await signIn(email, password);
+        const userRole = await signIn(email, password);
+        navigate(userRole === 'teacher' ? '/dashboard/teacher' : '/dashboard/student', { replace: true });
       }
-      navigate(role === 'teacher' ? '/dashboard/teacher' : '/dashboard/student', { replace: true });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
       setError(msg.replace('Firebase: ', '').replace(/\(auth.*\)\.?/, '').trim());
