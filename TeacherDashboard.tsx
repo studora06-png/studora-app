@@ -5,7 +5,7 @@ import { setBookingStatus } from './authStore';
 import type { BookingStatus } from './types';
 import { useBookings, useTutors } from './dataService';
 import { BookingList } from './BookingList';
-import { Avatar, Spinner, Stars, btnPrimary, rupees } from './ui';
+import { Avatar, Spinner, Stars, btnPrimary } from './ui';
 export default function TeacherDashboard({ state }: { state: ReturnType<typeof useAuthState> }) {
   const email = state.demoEmail;
   const uid = state.fbUser?.uid ?? null;
@@ -64,8 +64,8 @@ export default function TeacherDashboard({ state }: { state: ReturnType<typeof u
       {me && (
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {[
-            { label: 'Rating', value: me.rating > 0 ? `${me.rating.toFixed(1)} (${me.ratingCount})` : 'New' },
-            { label: 'Hourly rate', value: `${rupees(me.hourlyRate)}/hr` },
+           { label: 'Rating', value: me.rating > 0 ? `${me.rating.toFixed(1)} (${me.ratingCount})` : 'No reviews yet' },
+            { label: 'Hourly rate', value: `AED ${me.hourlyRate}/hr` },
             { label: 'Experience', value: `${me.experienceYears} yrs` },
           ].map((s) => (
             <div key={s.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
